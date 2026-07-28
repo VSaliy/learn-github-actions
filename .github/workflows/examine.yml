@@ -1,13 +1,34 @@
-name: learn-github-actions
-run-name: ${{ github.actor }} is learning GitHub Actions
-on: [push]
+name: Greeting on variable day
+
+on:
+  workflow_dispatch
+
+env:
+  DAY_OF_WEEK: Monday
+
+# jobs:
+#   greeting_job:
+#     runs-on: ubuntu-latest
+#     env:
+#       Greeting: Hello
+#     steps:
+#       - name: "Say Hello"
+#         run: echo "$Greeting, today is $DAY_OF_WEEK!"
+
+# jobs:
+#   example-job:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: npm install -g bats        
+
 jobs:
-  check-bats-version:
+  example-job:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./scripts
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-      - run: npm install -g bats
-      - run: bats -v
+      - name: Check out the repository to the runner
+        uses: actions/checkout@v7
+      - name: Run a script
+        run: ./my-script.sh
